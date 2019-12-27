@@ -21,6 +21,40 @@ word = '字符串'
 sentence = "这是一个句子。"
 paragraph = """这是一个段落，
 可以由多行组成"""
+# 空行
+函数之间或类的方法之间用空行分隔，表示一段新的代码的开始。类和函数入口之间也用一行空行分隔，以突出函数入口的开始。
+
+空行与代码缩进不同，空行并不是Python语法的一部分。书写时不插入空行，Python解释器运行也不会出错。但是空行的作用在于分隔两段不同功能或含义的代码，便于日后代码的维护或重构。
+
+记住：空行也是程序代码的一部分。
+# 多个语句构成代码组
+if expression :
+   suite
+elif expression :
+   suite
+else :
+   suite
+# import 与 from...import
+在 python 用 import 或者 from...import 来导入相应的模块。
+
+将整个模块(somemodule)导入，格式为： import somemodule
+
+从某个模块中导入某个函数,格式为： from somemodule import somefunction
+
+从某个模块中导入多个函数,格式为： from somemodule import firstfunc, secondfunc, thirdfunc
+
+将某个模块中的全部函数导入，格式为： from somemodule import *
+# 命令行参数
+很多程序可以执行一些操作来查看一些基本信息，Python可以使用-h参数查看各参数帮助信息：
+$ python -h
+usage: python [option] ... [-c cmd | -m mod | file | -] [arg] ...
+Options and arguments (and corresponding environment variables):
+-c cmd : program passed in as string (terminates option list)
+-d     : debug output from parser (also PYTHONDEBUG=x)
+-E     : ignore environment variables (such as PYTHONPATH)
+-h     : print this help message and exit
+
+[ etc. ]
 
 
 
