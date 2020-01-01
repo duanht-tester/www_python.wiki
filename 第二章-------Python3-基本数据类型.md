@@ -155,62 +155,378 @@ string、list 和 tuple 都属于 sequence（序列）。
 有时候，我们需要对数据内置的类型进行转换，数据类型的转换，你只需要将数据类型作为函数名即可。
 以下几个内置的函数可以执行数据类型之间的转换。这些函数返回一个新的对象，表示转换的值。
 函数	描述
+Python int() 函数
 int(x [,base])
-
+描述
+int() 函数用于将一个字符串或数字转换为整型。
+class int(x, base=10)
+语法
+以下是 int() 方法的语法:
 将x转换为一个整数
+参数
+x -- 字符串或数字。
+base -- 进制数，默认十进制。
+返回值
+返回整型数据。
+>>>int()               # 不传入参数时，得到结果0
+0
+>>> int(3)
+3
+>>> int(3.6)
+3
+>>> int('12',16)        # 如果是带参数base的话，12要以字符串的形式进行输入，12 为 16进制
+18
+>>> int('0xa',16)  
+10  
+>>> int('10',8)  
+8
+Python float() 函数
+描述
+float() 函数用于将整数和字符串转换成浮点数。
+语法
+float()方法语法：
+class float([x])
+参数
+x -- 整数或字符串
+返回值
+返回浮点数。
 
+实例
+以下实例展示了 float() 的使用方法：
 float(x)
-
 将x转换到一个浮点数
+`>>>float(1)
+1.0
+>>> float(112)
+112.0
+>>> float(-123.6)
+-123.6
+>>> float('123')     # 字符串
+123.0`
+Python complex() 函数
+complex() 函数用于创建一个值为 real + imag * j 的复数或者转化一个字符串或数为复数。如果第一个参数为字符串，则不需要指定第二个参数。。
 
+语法
+complex 语法：
+class complex([real[, imag]])
+参数说明：
+real -- int, long, float或字符串；
+imag -- int, long, float；
+返回值
+返回一个复数。
+实例
+以下实例展示了 complex 的使用方法：
 complex(real [,imag])
-
 创建一个复数
-
+>>>complex(1, 2)
+(1 + 2j)
+ 
+>>> complex(1)    # 数字
+(1 + 0j)
+ 
+>>> complex("1")  # 当做字符串处理
+(1 + 0j)
+ 
+# 注意：这个地方在"+"号两边不能有空格，也就是不能写成"1 + 2j"，应该是"1+2j"，否则会报错
+>>> complex("1+2j")
+(1 + 2j)
+Python str() 函数
+描述
+str() 函数将对象转化为适于人阅读的形式。
+语法
+以下是 str() 方法的语法:
+class str(object='')
+参数
+object -- 对象。
+返回值
+返回一个对象的string格式。
+实例
+以下展示了使用 str() 方法的实例：
+>>>s = 'RUNOOB'
+>>> str(s)
+'RUNOOB'
+>>> dict = {'runoob': 'runoob.com', 'google': 'google.com'};
+>>> str(dict)
+"{'google': 'google.com', 'runoob': 'runoob.com'}"
+>>>
 str(x)
-
 将对象 x 转换为字符串
-
+Python repr() 函数
+描述
+repr() 函数将对象转化为供解释器读取的形式。
+语法
+以下是 repr() 方法的语法:
+repr(object)
+参数
+object -- 对象。
+返回值
+返回一个对象的 string 格式。
+实例
+以下展示了使用 repr() 方法的实例：
+>>>s = 'RUNOOB'
+>>> repr(s)
+"'RUNOOB'"
+>>> dict = {'runoob': 'runoob.com', 'google': 'google.com'};
+>>> repr(dict)
+"{'google': 'google.com', 'runoob': 'runoob.com'}"
+>>>
 repr(x)
-
 将对象 x 转换为表达式字符串
-
+Python eval() 函数
 eval(str)
-
 用来计算在字符串中的有效Python表达式,并返回一个对象
+描述
+eval() 函数用来执行一个字符串表达式，并返回表达式的值。
+语法
+以下是 eval() 方法的语法:
+eval(expression[, globals[, locals]])
+参数
+expression -- 表达式。
+globals -- 变量作用域，全局命名空间，如果被提供，则必须是一个字典对象。
+locals -- 变量作用域，局部命名空间，如果被提供，可以是任何映射对象。
+返回值
+返回表达式计算结果。
+实例
+以下展示了使用 eval() 方法的实例：
+>>>x = 7
+>>> eval( '3 * x' )
+21
+>>> eval('pow(2,2)')
+4
+>>> eval('2 + 2')
+4
+>>> n=81
+>>> eval("n + 4")
+85
+Python3 tuple 函数
+tuple(s）将序列 s 转换为一个元组
+描述
+tuple 函数将列表转换为元组。
+语法
+以下是 tuple 的语法:
+tuple( seq )
+参数
+seq -- 要转换为元组的序列。
+返回值
+返回元组。
+实例
+以下展示了使用 tuple 的实例：
+>>>list1= ['Google', 'Taobao', 'Runoob', 'Baidu']
+>>> tuple1=tuple(list1)
+>>> tuple1
+('Google', 'Taobao', 'Runoob', 'Baidu')
+>>> a= 'www'
+>>> b=tuple(a)
+>>> b
+('w', 'w', 'w')
+>>> a={'www':123,'aaa':234}
+>>> b=tuple(a)
+>>> b
+('www', 'aaa')   # 将字段转换为元组时，只保留键！
+>>> a=set('abcd')
+>>> print (a)
+{'c', 'd', 'b', 'a'}
+>>> b=tuple(a)
+>>> b
+('c', 'd', 'b', 'a')
 
-tuple(s)
+Python3 List list()方法
+描述
+list() 方法用于将元组或字符串转换为列表。
+注：元组与列表是非常类似的，区别在于元组的元素值不能修改，元组是放在括号中，列表是放于方括号中。
+语法
+list()方法语法：
+list( seq )
+参数
+seq -- 要转换为列表的元组或字符串。
+返回值
+返回列表。
+实例
+以下实例展示了 list()函数的使用方法：
+list(s)  将序列 s 转换为一个列表
+aTuple = (123, 'Google', 'Runoob', 'Taobao')
+list1 = list(aTuple)
+print ("列表元素 : ", list1)
 
-将序列 s 转换为一个元组
+str="Hello World"
+list2=list(str)
+print ("列表元素 : ", list2)
 
-list(s)
+Python set() 函数
+set(s)  转换为可变集合
+描述
+set() 函数创建一个无序不重复元素集，可进行关系测试，删除重复数据，还可以计算交集、差集、并集等。
+语法
+set 语法：
+class set([iterable])
+参数说明：
+iterable -- 可迭代对象对象；
+返回值
+返回新的集合对象。
+实例
+以下实例展示了 set 的使用方法：
+`>>>x = set('runoob')
+>>> y = set('google')
+>>> x, y
+(set(['b', 'r', 'u', 'o', 'n']), set(['e', 'o', 'g', 'l']))   # 重复的被删除
+>>> x & y         # 交集
+set(['o'])
+>>> x | y         # 并集
+set(['b', 'e', 'g', 'l', 'o', 'n', 'r', 'u'])
+>>> x - y         # 差集
+set(['r', 'b', 'u', 'n'])`
 
-将序列 s 转换为一个列表
+Python dict() 函数
+dict(d)   创建一个字典。d 必须是一个 (key, value)元组序列。
+描述
+dict() 函数用于创建一个字典。
+语法
+dict 语法：
+class dict(**kwarg)
+class dict(mapping, **kwarg)
+class dict(iterable, **kwarg)
+参数说明：
+**kwargs -- 关键字
+mapping -- 元素的容器。
+iterable -- 可迭代对象。
+返回值
+返回一个字典。
+实例
+以下实例展示了 dict 的使用方法：
+>>>dict()                        # 创建空字典
+{}
+>>> dict(a='a', b='b', t='t')     # 传入关键字
+{'a': 'a', 'b': 'b', 't': 't'}
+>>> dict(zip(['one', 'two', 'three'], [1, 2, 3]))   # 映射函数方式来构造字典
+{'three': 3, 'two': 2, 'one': 1} 
+>>> dict([('one', 1), ('two', 2), ('three', 3)])    # 可迭代对象方式来构造字典
+{'three': 3, 'two': 2, 'one': 1}
+>>>
+利用 dict(([key,value],[key,value])) 的方式创建字典：
+>>> dict((['a',2],['b',3]))
+{'a': 2, 'b': 3}
+创建字典的 5 种方式
+>>> dict1 = {}
+>>> dict1['firstname'] = 'ma'
+>>> dict1['lastname'] = 'yun'
+方式 2：
 
-set(s)
+>>> dict1 = {'firstname':'ma', 'lastname':'yun'}
+方式 3：
 
-转换为可变集合
+>>> dict1 = dict([('firstname','ma'), ('lastname', 'yun')])
+方式 4：
 
-dict(d)
+>>> dict1 = dict(firstname = 'ma', lastname = 'yun')
+方式 5：
 
-创建一个字典。d 必须是一个 (key, value)元组序列。
+>>> dict1 = dict(zip(['firstname', 'lastname'], ['ma', 'yun']))
 
-frozenset(s)
+Python frozenset() 函数
+描述
+frozenset() 返回一个冻结的集合，冻结后集合不能再添加或删除任何元素。
+语法
+frozenset() 函数语法：
+class frozenset([iterable])
+参数
+iterable -- 可迭代的对象，比如列表、字典、元组等等。
+返回值
+返回新的 frozenset 对象，如果不提供任何参数，默认会生成空集合。
+实例
+以下实例展示了 frozenset() 的使用方法：
+frozenset(s)    转换为不可变集合
+>>>a = frozenset(range(10))     # 生成一个新的不可变集合
+>>> a
+frozenset([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+>>> b = frozenset('runoob') 
+>>> b
+frozenset(['b', 'r', 'u', 'o', 'n'])   # 创建不可变集合
+>>>
+为什么需要冻结的集合（即不可变的集合）呢？因为在集合的关系中，有集合的中的元素是另一个集合的情况，但是普通集合（set）本身是可变的，那么它的实例就不能放在另一个集合中（set中的元素必须是不可变类型）。
+所以，frozenset提供了不可变的集合的功能，当集合不可变时，它就满足了作为集合中的元素的要求，就可以放在另一个集合中了
 
-转换为不可变集合
+Python chr() 函数
+chr(x)     将一个整数转换为一个字符
+描述
+chr() 用一个范围在 range（256）内的（就是0～255）整数作参数，返回一个对应的字符。
+语法
+以下是 chr() 方法的语法:
+chr(i)
+参数
+i -- 可以是10进制也可以是16进制的形式的数字。
+返回值
+返回值是当前整数对应的 ASCII 字符。
+实例
+以下展示了使用 chr() 方法的实例：
+>>>print chr(0x30), chr(0x31), chr(0x61)   # 十六进制
+0 1 a
+>>> print chr(48), chr(49), chr(97)         # 十进制
+0 1 a
 
-chr(x)
+Python ord() 函数
+ord(x)    将一个字符转换为它的整数值
+描述
+ord() 函数是 chr() 函数（对于8位的ASCII字符串）或 unichr() 函数（对于Unicode对象）的配对函数，它以一个字符（长度为1的字符串）作为参数，返回对应的 ASCII 数值，或者 Unicode 数值，如果所给的 Unicode 字符超出了你的 Python 定义范围，则会引发一个 TypeError 的异常。
 
-将一个整数转换为一个字符
+语法
+以下是 ord() 方法的语法:
+ord(c)
+参数
+c -- 字符。
+返回值
+返回值是对应的十进制整数。
+实例
+以下展示了使用 ord() 方法的实例：
+>>>ord('a')
+97
+>>> ord('b')
+98
+>>> ord('c')
+99
 
-ord(x)
-
-将一个字符转换为它的整数值
-
+Python hex() 函数
+hex(x)  将一个整数转换为一个十六进制字符串
+描述
+hex() 函数用于将10进制整数转换成16进制，以字符串形式表示。
+语法
+hex 语法：
 hex(x)
+参数说明：
+x -- 10进制整数
+返回值
+返回16进制数，以字符串形式表示。
+实例
+以下实例展示了 hex 的使用方法：
+>>>hex(255)
+'0xff'
+>>> hex(-42)
+'-0x2a'
+>>> hex(1L)
+'0x1L'
+>>> hex(12)
+'0xc'
+>>> type(hex(12))
+<class 'str'>      # 字符串
 
-将一个整数转换为一个十六进制字符串
 
+Python oct() 函数
+oct(x)   将一个整数转换为一个八进制字符串
+描述
+oct() 函数将一个整数转换成8进制字符串。
+
+语法
+oct 语法：
 oct(x)
-
-将一个整数转换为一个八进制字符串
+参数说明：
+x -- 整数。
+返回值
+返回8进制字符串。
+实例
+以下实例展示了 oct 的使用方法：
+>>>oct(10)
+'012'
+>>> oct(20)
+'024'
+>>> oct(15)
+'017'
+>>>
